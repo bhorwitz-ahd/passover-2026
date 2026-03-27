@@ -6,22 +6,22 @@
     <title>Passover 2026 — New Orleans</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
     <style>
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --navy: #1a1a2e;
+            --navy-deep: #0d0d1a;
             --gold: #d4a843;
             --gold-light: #e8c876;
             --cream: #faf8f5;
+            --sage: #7a9e76;
+            --sage-light: #d4e4d1;
             --white: #ffffff;
             --text: #2c2c2c;
             --text-light: #6b6b6b;
+            --iron: #3a3a4a;
         }
 
         body {
@@ -31,12 +31,12 @@
             line-height: 1.6;
         }
 
-        /* Hero */
+        /* ==================== HERO ==================== */
         .hero {
-            background: linear-gradient(135deg, var(--navy) 0%, #16213e 50%, #0f3460 100%);
+            background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 30%, #16213e 60%, #0f3460 100%);
             color: var(--white);
             text-align: center;
-            padding: 4rem 1.5rem 3.5rem;
+            padding: 5rem 1.5rem 4.5rem;
             position: relative;
             overflow: hidden;
         }
@@ -44,62 +44,111 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 30% 50%, rgba(212, 168, 67, 0.1) 0%, transparent 60%),
-                        radial-gradient(circle at 70% 30%, rgba(212, 168, 67, 0.08) 0%, transparent 50%);
+            top: 0; left: 0; right: 0; bottom: 0;
+            background:
+                radial-gradient(ellipse 600px 400px at 20% 80%, rgba(212, 168, 67, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 500px 300px at 80% 20%, rgba(196, 181, 212, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 300px 300px at 50% 50%, rgba(212, 168, 67, 0.06) 0%, transparent 50%);
             pointer-events: none;
         }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image:
+                radial-gradient(circle 2px, rgba(232, 200, 118, 0.35) 100%, transparent 100%),
+                radial-gradient(circle 1.5px, rgba(232, 200, 118, 0.25) 100%, transparent 100%),
+                radial-gradient(circle 1px, rgba(255, 255, 255, 0.15) 100%, transparent 100%);
+            background-size: 200px 200px, 150px 180px, 100px 120px;
+            background-position: 30px 40px, 80px 20px, 10px 60px;
+            pointer-events: none;
+            animation: twinkle 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 0.9; } }
 
         .hero-content {
             position: relative;
             z-index: 1;
-            max-width: 600px;
+            max-width: 650px;
             margin: 0 auto;
         }
 
+        .fleur-row {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.45;
+        }
+
+        .fleur-svg { width: 20px; height: 20px; fill: var(--gold); }
+
         .hero-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            text-shadow: 0 0 30px rgba(212, 168, 67, 0.5);
         }
 
         .hero h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 3rem;
+            font-size: 3.25rem;
             font-weight: 700;
             letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.25rem;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
         }
 
         .hero .location {
-            font-size: 1.25rem;
+            font-size: 1.35rem;
             font-weight: 300;
             color: var(--gold-light);
             margin-bottom: 0.25rem;
         }
 
+        .hero .location .fleur-inline { display: inline-block; width: 14px; height: 14px; fill: var(--gold); vertical-align: middle; margin: 0 0.35rem; opacity: 0.7; }
+
         .hero .dates {
-            font-size: 1.1rem;
+            font-size: 0.9rem;
             font-weight: 400;
-            color: rgba(255, 255, 255, 0.75);
-            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .gold-rule {
-            width: 60px;
+            width: 80px;
             height: 2px;
-            background: var(--gold);
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
             margin: 1.25rem auto;
             border: none;
         }
 
-        /* Sections */
+        .botanical-divider {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.25rem 0;
+            gap: 0.5rem;
+            color: var(--sage);
+            opacity: 0.5;
+            font-size: 1.1rem;
+        }
+
+        /* Fleur-de-lis SVG path (reused) */
+        .fdl-path { d: path("M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"); }
+
+        /* ==================== SECTIONS ==================== */
         .section {
             max-width: 900px;
             margin: 0 auto;
-            padding: 3rem 1.5rem;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
         }
 
         .section-title {
@@ -107,144 +156,534 @@
             font-size: 1.75rem;
             font-weight: 600;
             color: var(--navy);
-            text-align: center;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.4rem;
         }
 
         .section-subtitle {
-            text-align: center;
             color: var(--text-light);
             font-size: 0.95rem;
-            margin-bottom: 2rem;
         }
 
-        /* Calendar */
-        .calendar-container {
+        /* ==================== SCHEDULE ==================== */
+        .day-card {
             background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            padding: 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            margin-bottom: 1.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, var(--iron) 10%, var(--gold) 25%, var(--iron) 40%, transparent 50%, var(--iron) 60%, var(--gold) 75%, var(--iron) 90%, transparent 100%);
+            opacity: 0.35;
+        }
+
+        .day-header {
+            padding: 1.25rem 1.5rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .day-header .day-icon { font-size: 1.5rem; }
+
+        .day-header h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--navy);
+            font-weight: 600;
+        }
+
+        .day-header .day-date {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-left: auto;
+            font-weight: 500;
+        }
+
+        .event-list { padding: 0 1.5rem 1.25rem; }
+
+        .event-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            align-items: flex-start;
+        }
+
+        .event-item:last-child { border-bottom: none; }
+
+        .event-time {
+            flex-shrink: 0;
+            width: 80px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold);
+            padding-top: 0.1rem;
+        }
+
+        .event-details { flex: 1; }
+
+        .event-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 0.15rem;
+        }
+
+        .event-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .event-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            margin-top: 0.35rem;
+        }
+
+        .tag-travel { background: #e8f0fe; color: #1a56db; }
+        .tag-food { background: #fef3e2; color: #b45309; }
+        .tag-shabbat { background: #f0e6ff; color: #6b21a8; }
+        .tag-music { background: #ffe4e6; color: #be123c; }
+        .tag-explore { background: #d4e4d1; color: #2d5a27; }
+        .tag-guest { background: #fef9c3; color: #854d0e; }
+
+        .open-block {
+            background: linear-gradient(135deg, rgba(212, 228, 209, 0.2) 0%, rgba(250, 248, 245, 0.5) 100%);
+            border: 1px dashed var(--sage);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin: 0.5rem 0;
+        }
+
+        .open-block-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--sage);
+            margin-bottom: 0.4rem;
+        }
+
+        .open-block-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .option-chip {
+            background: var(--white);
+            border: 1px solid var(--sage-light);
+            border-radius: 20px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.8rem;
+            color: var(--sage);
+            font-weight: 500;
+        }
+
+        /* ==================== ADD EVENT ==================== */
+        .add-event-section {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .add-event-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .form-row.full { flex-direction: column; }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 0.6rem 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--cream);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group textarea { resize: vertical; min-height: 60px; }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--navy);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+            margin-top: 0.5rem;
+        }
+
+        .submit-btn:hover { background: #252545; transform: translateY(-1px); }
+
+        .guest-events-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: var(--navy);
+            margin: 1.5rem 0 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            text-align: center;
+        }
+
+        #guest-events-list .event-item {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        .no-guest-events {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-style: italic;
+            padding: 0.5rem 0;
+        }
+
+        .firebase-status {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .firebase-status.error { color: #be123c; }
+
+        /* ==================== PHOTOS ==================== */
+        .photos-card {
+            text-align: center;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+            padding: 3rem 2rem;
+            position: relative;
             overflow: hidden;
         }
 
-        .calendar-container iframe {
-            width: 100%;
-            height: 600px;
-            border: none;
-            border-radius: 8px;
+        .photos-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 228, 209, 0.15) 0%, transparent 40%, rgba(245, 230, 240, 0.1) 100%);
+            pointer-events: none;
         }
 
-        /* Photos */
-        .photos-section {
-            text-align: center;
-            background: var(--white);
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-            padding: 3rem 2rem;
-        }
+        .photos-card > * { position: relative; z-index: 1; }
+        .photos-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
 
-        .photos-section p {
+        .photos-card p {
             color: var(--text-light);
             max-width: 480px;
-            margin: 0 auto 1.5rem;
+            margin: 0 auto 1.75rem;
+            line-height: 1.7;
         }
 
         .photo-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            background: var(--gold);
+            gap: 0.6rem;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
             color: var(--navy);
             text-decoration: none;
             font-weight: 600;
             font-size: 1.05rem;
-            padding: 0.85rem 2rem;
-            border-radius: 8px;
-            transition: background 0.2s, transform 0.15s;
+            padding: 0.9rem 2.25rem;
+            border-radius: 50px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 15px rgba(212, 168, 67, 0.3);
         }
 
-        .photo-btn:hover {
-            background: var(--gold-light);
-            transform: translateY(-1px);
-        }
+        .photo-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(212, 168, 67, 0.45); }
+        .photo-btn svg { width: 20px; height: 20px; }
 
-        .photo-btn svg {
-            width: 20px;
-            height: 20px;
-        }
-
-        /* Footer */
+        /* ==================== FOOTER ==================== */
         footer {
             text-align: center;
-            padding: 2rem 1.5rem;
+            padding: 2.5rem 1.5rem 3rem;
+        }
+
+        .footer-decor {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-decor .line { width: 40px; height: 1px; background: var(--sage); opacity: 0.4; }
+        .footer-decor svg { width: 16px; height: 16px; fill: var(--gold); opacity: 0.5; }
+
+        footer p {
             color: var(--text-light);
-            font-size: 0.85rem;
+            font-size: 0.95rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
         }
 
-        footer .heart {
-            color: var(--gold);
-        }
+        footer .heart { color: var(--gold); }
 
-        /* Responsive */
+        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 640px) {
-            .hero {
-                padding: 3rem 1.25rem 2.5rem;
-            }
-
-            .hero h1 {
-                font-size: 2.25rem;
-            }
-
-            .hero .location {
-                font-size: 1.1rem;
-            }
-
-            .section {
-                padding: 2rem 1rem;
-            }
-
-            .calendar-container {
-                padding: 0.75rem;
-            }
-
-            .calendar-container iframe {
-                height: 450px;
-            }
-
-            .photos-section {
-                padding: 2rem 1.25rem;
-            }
+            .hero { padding: 3.5rem 1.25rem 3rem; }
+            .hero h1 { font-size: 2.4rem; }
+            .hero .location { font-size: 1.15rem; }
+            .fleur-row { gap: 1rem; }
+            .section { padding: 1.5rem 1rem 2.5rem; }
+            .day-header { padding: 1rem 1rem 0.5rem; flex-wrap: wrap; }
+            .day-header .day-date { margin-left: 0; width: 100%; margin-top: 0.15rem; }
+            .event-list { padding: 0 1rem 1rem; }
+            .event-item { flex-direction: column; gap: 0.25rem; }
+            .event-time { width: auto; }
+            .form-row { flex-direction: column; }
+            .add-event-section { padding: 1.5rem 1.25rem; }
+            .photos-card { padding: 2rem 1.25rem; }
+            .open-block-options { gap: 0.4rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Hero -->
+    <!-- ===== HERO ===== -->
     <header class="hero">
         <div class="hero-content">
+            <div class="fleur-row">
+                <svg class="fleur-svg" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+                <svg class="fleur-svg" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+                <svg class="fleur-svg" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+            </div>
             <div class="hero-icon">&#x2721;</div>
             <h1>Passover 2026</h1>
             <hr class="gold-rule">
-            <div class="location">New Orleans</div>
+            <div class="location">
+                <svg class="fleur-inline" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+                New Orleans
+                <svg class="fleur-inline" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+            </div>
             <div class="dates">April 3 &ndash; 5, 2026</div>
         </div>
     </header>
 
-    <!-- Schedule -->
+    <div class="botanical-divider">
+        <span style="transform:scaleX(-1)">&#x1F33F;</span>
+        <span>&#x2727;</span>
+        <span>&#x1F33F;</span>
+    </div>
+
+    <!-- ===== SCHEDULE ===== -->
     <section class="section">
-        <h2 class="section-title">Schedule</h2>
-        <p class="section-subtitle">View the itinerary and add your own events</p>
-        <div class="calendar-container">
-            <iframe src="https://calendar.google.com/calendar/embed?src=dc1fbb7b5eb4ca9157e58fe2dd4d442cc2312302ee2143199f8245a2de36cca7%40group.calendar.google.com&ctz=America%2FChicago&mode=AGENDA" frameborder="0" scrolling="no"></iframe>
+        <div class="section-header">
+            <h2 class="section-title">Schedule</h2>
+            <p class="section-subtitle">Our Passover weekend itinerary</p>
+        </div>
+
+        <!-- FRIDAY -->
+        <div class="day-card">
+            <div class="day-header">
+                <span class="day-icon">&#x1F374;</span>
+                <h3>Friday</h3>
+                <span class="day-date">April 3</span>
+            </div>
+            <div class="event-list">
+                <div class="event-item">
+                    <span class="event-time">10:15 AM</span>
+                    <div class="event-details">
+                        <div class="event-title">Fritz Arrive</div>
+                        <div class="event-desc">Flight WN 623</div>
+                        <span class="event-tag tag-travel">Travel</span>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <span class="event-time">Afternoon</span>
+                    <div class="event-details">
+                        <div class="open-block">
+                            <div class="open-block-title">Free time &mdash; enjoy the spring weather!</div>
+                            <div class="open-block-options">
+                                <span class="option-chip">&#x1F3DB; Tulane campus tour</span>
+                                <span class="option-chip">&#x1F333; Audubon Park</span>
+                                <span class="option-chip">&#x2615; Hang &amp; explore</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <span class="event-time">6:00 PM</span>
+                    <div class="event-details">
+                        <div class="event-title">Shabbat Dinner</div>
+                        <span class="event-tag tag-shabbat">Shabbat</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SATURDAY -->
+        <div class="day-card">
+            <div class="day-header">
+                <span class="day-icon">&#x2721;</span>
+                <h3>Saturday</h3>
+                <span class="day-date">April 4</span>
+            </div>
+            <div class="event-list">
+                <div class="event-item">
+                    <span class="event-time">10:00 AM</span>
+                    <div class="event-details">
+                        <div class="event-title">Chavurah Shabbat at Touro Synagogue</div>
+                        <span class="event-tag tag-shabbat">Shabbat</span>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <span class="event-time">Afternoon</span>
+                    <div class="event-details">
+                        <div class="open-block">
+                            <div class="open-block-title">Free time &mdash; enjoy the spring weather!</div>
+                            <div class="open-block-options">
+                                <span class="option-chip">&#x1F3DB; Tulane campus tour</span>
+                                <span class="option-chip">&#x1F333; Audubon Park</span>
+                                <span class="option-chip">&#x2615; Hang &amp; explore</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-item">
+                    <span class="event-time">7:30 PM</span>
+                    <div class="event-details">
+                        <div class="event-title">Rebirth Brass Band at Tipitina's</div>
+                        <div class="event-desc">Doors open at 7:30 PM &middot; Show at 8:30 PM</div>
+                        <span class="event-tag tag-music">Live Music</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SUNDAY -->
+        <div class="day-card">
+            <div class="day-header">
+                <span class="day-icon">&#x2708;&#xFE0F;</span>
+                <h3>Sunday</h3>
+                <span class="day-date">April 5</span>
+            </div>
+            <div class="event-list">
+                <div class="event-item">
+                    <span class="event-time">2:05 PM</span>
+                    <div class="event-details">
+                        <div class="event-title">Fritz Depart</div>
+                        <div class="event-desc">Flight WN 212</div>
+                        <span class="event-tag tag-travel">Travel</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD EVENT -->
+        <div class="add-event-section">
+            <h3>Suggest an Event</h3>
+            <form id="add-event-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evt-day">Day</label>
+                        <select id="evt-day" required>
+                            <option value="">Select...</option>
+                            <option value="Friday, April 3">Friday, April 3</option>
+                            <option value="Saturday, April 4">Saturday, April 4</option>
+                            <option value="Sunday, April 5">Sunday, April 5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="evt-time">Time</label>
+                        <input type="text" id="evt-time" placeholder="e.g. 2:00 PM" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evt-title">What</label>
+                        <input type="text" id="evt-title" placeholder="e.g. Beignets at Cafe Du Monde" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="evt-name">Your Name</label>
+                        <input type="text" id="evt-name" placeholder="e.g. Sarah" required>
+                    </div>
+                </div>
+                <div class="form-row full">
+                    <div class="form-group">
+                        <label for="evt-notes">Notes (optional)</label>
+                        <textarea id="evt-notes" rows="2" placeholder="Any details..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">Add to Schedule</button>
+            </form>
+            <p id="firebase-status" class="firebase-status"></p>
+            <h4 class="guest-events-header">Guest Suggestions</h4>
+            <div id="guest-events-list">
+                <p class="no-guest-events">No suggestions yet &mdash; be the first!</p>
+            </div>
         </div>
     </section>
 
-    <!-- Photos -->
+    <!-- ===== PHOTOS ===== -->
     <section class="section">
-        <h2 class="section-title">Photos</h2>
-        <div class="photos-section">
-            <p>Share your favorite moments from the weekend! Add photos to our shared album so everyone can relive the memories.</p>
-            <a href="https://photos.app.goo.gl/2sVQ1XvhKFKujoFC8" target="_blank" rel="noopener" class="photo-btn" id="photos-link">
+        <div class="section-header">
+            <h2 class="section-title">Photos</h2>
+        </div>
+        <div class="photos-card">
+            <div class="photos-icon">&#x1F338;</div>
+            <p>Share your favorite moments from the weekend! Add photos to our shared album so everyone can relive the memories together.</p>
+            <a href="https://photos.app.goo.gl/2sVQ1XvhKFKujoFC8" target="_blank" rel="noopener" class="photo-btn">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
                     <circle cx="8.5" cy="8.5" r="1.5"/>
@@ -255,10 +694,149 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- ===== FOOTER ===== -->
     <footer>
+        <div class="footer-decor">
+            <span class="line"></span>
+            <svg class="fleur-svg" viewBox="0 0 24 24"><path d="M12 2C12 2 9 6 9 9c0 1.5.7 2.8 1.8 3.5C9.5 13 8 14 8 16c0 0-.5-2-3-2s-3 2-3 2c0-2.5 2-4 3.5-4.5C4 11 2 9 2 9s2.5 0 4 1.5c.8.8 1.3 1.7 1.5 2.5.3-1.5 1-3 2.5-4C9 8 8 6 8 4c0 0 2 1.5 3 3.5.3.5.5 1 .7 1.5.2-.5.4-1 .7-1.5C13.4 5.5 16 4 16 4c0 2-1 4-2 5 1.5 1 2.2 2.5 2.5 4 .2-.8.7-1.7 1.5-2.5C19.5 9 22 9 22 9s-2 2-3.5 2.5C20 12 22 13.5 22 16c0 0-.5-2-3-2s-3 2-3 2c0-2 1.5-3 2.8-3.5C17.7 11.8 15 10.5 15 9c0-3 3-7 3-7h-1s-1.5 2-2 4c-.2.5-.3 1-.5 1.5C14.3 6 13.5 4.5 12.5 3c-.2-.3-.3-.7-.5-1z"/></svg>
+            <span class="line"></span>
+        </div>
         <p>Chag Pesach Sameach! <span class="heart">&#x2764;</span></p>
     </footer>
+
+    <!-- ===== FIREBASE + EVENT LOGIC ===== -->
+    <script type="module">
+        // ============================================================
+        // FIREBASE CONFIG — Replace with your Firebase project details
+        // See README.md for setup instructions
+        // ============================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT.firebaseapp.com",
+            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+            projectId: "YOUR_PROJECT",
+            storageBucket: "YOUR_PROJECT.appspot.com",
+            messagingSenderId: "000000000000",
+            appId: "YOUR_APP_ID"
+        };
+
+        const isFirebaseConfigured = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
+
+        let db = null;
+        let eventsRef = null;
+
+        if (isFirebaseConfigured) {
+            try {
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
+                const { getDatabase, ref, push, onValue, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
+
+                const app = initializeApp(FIREBASE_CONFIG);
+                db = getDatabase(app);
+                eventsRef = ref(db, 'guest-events');
+
+                // Listen for guest events
+                onValue(eventsRef, (snapshot) => {
+                    const list = document.getElementById('guest-events-list');
+                    const data = snapshot.val();
+                    if (!data) {
+                        list.innerHTML = '<p class="no-guest-events">No suggestions yet — be the first!</p>';
+                        return;
+                    }
+                    const events = Object.values(data).sort((a, b) => {
+                        const dayOrder = { 'Friday, April 3': 1, 'Saturday, April 4': 2, 'Sunday, April 5': 3 };
+                        return (dayOrder[a.day] || 9) - (dayOrder[b.day] || 9);
+                    });
+                    list.innerHTML = events.map(e => `
+                        <div class="event-item">
+                            <span class="event-time">${escHtml(e.time)}</span>
+                            <div class="event-details">
+                                <div class="event-title">${escHtml(e.title)}</div>
+                                <div class="event-desc">${escHtml(e.day)}${e.notes ? ' · ' + escHtml(e.notes) : ''} — <em>${escHtml(e.name)}</em></div>
+                                <span class="event-tag tag-guest">Guest Suggestion</span>
+                            </div>
+                        </div>
+                    `).join('');
+                });
+
+                // Form submit
+                document.getElementById('add-event-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const btn = e.target.querySelector('.submit-btn');
+                    btn.textContent = 'Adding...';
+                    btn.disabled = true;
+                    try {
+                        await push(eventsRef, {
+                            day: document.getElementById('evt-day').value,
+                            time: document.getElementById('evt-time').value,
+                            title: document.getElementById('evt-title').value,
+                            name: document.getElementById('evt-name').value,
+                            notes: document.getElementById('evt-notes').value,
+                            created: Date.now()
+                        });
+                        e.target.reset();
+                        document.getElementById('firebase-status').textContent = 'Added!';
+                        document.getElementById('firebase-status').className = 'firebase-status';
+                        setTimeout(() => { document.getElementById('firebase-status').textContent = ''; }, 2000);
+                    } catch (err) {
+                        document.getElementById('firebase-status').textContent = 'Error adding event. Try again.';
+                        document.getElementById('firebase-status').className = 'firebase-status error';
+                    }
+                    btn.textContent = 'Add to Schedule';
+                    btn.disabled = false;
+                });
+            } catch (err) {
+                console.warn('Firebase init failed:', err);
+                showLocalMode();
+            }
+        } else {
+            showLocalMode();
+        }
+
+        function showLocalMode() {
+            // Fallback: store in localStorage (only visible to this browser)
+            const stored = JSON.parse(localStorage.getItem('passover-guest-events') || '[]');
+            renderLocalEvents(stored);
+
+            document.getElementById('add-event-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const events = JSON.parse(localStorage.getItem('passover-guest-events') || '[]');
+                events.push({
+                    day: document.getElementById('evt-day').value,
+                    time: document.getElementById('evt-time').value,
+                    title: document.getElementById('evt-title').value,
+                    name: document.getElementById('evt-name').value,
+                    notes: document.getElementById('evt-notes').value
+                });
+                localStorage.setItem('passover-guest-events', JSON.stringify(events));
+                renderLocalEvents(events);
+                e.target.reset();
+            });
+        }
+
+        function renderLocalEvents(events) {
+            const list = document.getElementById('guest-events-list');
+            if (!events.length) {
+                list.innerHTML = '<p class="no-guest-events">No suggestions yet — be the first!</p>';
+                return;
+            }
+            list.innerHTML = events.map(e => `
+                <div class="event-item">
+                    <span class="event-time">${escHtml(e.time)}</span>
+                    <div class="event-details">
+                        <div class="event-title">${escHtml(e.title)}</div>
+                        <div class="event-desc">${escHtml(e.day)}${e.notes ? ' · ' + escHtml(e.notes) : ''} — <em>${escHtml(e.name)}</em></div>
+                        <span class="event-tag tag-guest">Guest Suggestion</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function escHtml(str) {
+            const d = document.createElement('div');
+            d.textContent = str || '';
+            return d.innerHTML;
+        }
+    </script>
 
 </body>
 </html>
