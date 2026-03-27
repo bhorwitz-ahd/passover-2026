@@ -395,15 +395,6 @@
             padding: 0.5rem 0;
         }
 
-        .firebase-status {
-            text-align: center;
-            font-size: 0.75rem;
-            color: var(--text-light);
-            margin-top: 0.5rem;
-        }
-
-        .firebase-status.error { color: #be123c; }
-
         /* ==================== PHOTOS ==================== */
         .photos-card {
             text-align: center;
@@ -667,7 +658,6 @@
                 </div>
                 <button type="submit" class="submit-btn">Add to Schedule</button>
             </form>
-            <p id="firebase-status" class="firebase-status"></p>
             <h4 class="guest-events-header">Guest Suggestions</h4>
             <div id="guest-events-list">
                 <p class="no-guest-events">No suggestions yet &mdash; be the first!</p>
@@ -704,102 +694,47 @@
         <p>Chag Pesach Sameach! <span class="heart">&#x2764;</span></p>
     </footer>
 
-    <!-- ===== FIREBASE + EVENT LOGIC ===== -->
-    <script type="module">
-        // ============================================================
-        // FIREBASE CONFIG — Replace with your Firebase project details
-        // See README.md for setup instructions
-        // ============================================================
-        const FIREBASE_CONFIG = {
-            apiKey: "YOUR_API_KEY",
-            authDomain: "YOUR_PROJECT.firebaseapp.com",
-            databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
-            projectId: "YOUR_PROJECT",
-            storageBucket: "YOUR_PROJECT.appspot.com",
-            messagingSenderId: "000000000000",
-            appId: "YOUR_APP_ID"
-        };
+    <!-- ===== EVENT LOGIC (localStorage) ===== -->
+    <script>
+        (function() {
+            const STORAGE_KEY = 'passover-guest-events';
 
-        const isFirebaseConfigured = !FIREBASE_CONFIG.apiKey.startsWith('YOUR_');
-
-        let db = null;
-        let eventsRef = null;
-
-        if (isFirebaseConfigured) {
-            try {
-                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js');
-                const { getDatabase, ref, push, onValue, serverTimestamp } = await import('https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js');
-
-                const app = initializeApp(FIREBASE_CONFIG);
-                db = getDatabase(app);
-                eventsRef = ref(db, 'guest-events');
-
-                // Listen for guest events
-                onValue(eventsRef, (snapshot) => {
-                    const list = document.getElementById('guest-events-list');
-                    const data = snapshot.val();
-                    if (!data) {
-                        list.innerHTML = '<p class="no-guest-events">No suggestions yet — be the first!</p>';
-                        return;
-                    }
-                    const events = Object.values(data).sort((a, b) => {
-                        const dayOrder = { 'Friday, April 3': 1, 'Saturday, April 4': 2, 'Sunday, April 5': 3 };
-                        return (dayOrder[a.day] || 9) - (dayOrder[b.day] || 9);
-                    });
-                    list.innerHTML = events.map(e => `
-                        <div class="event-item">
-                            <span class="event-time">${escHtml(e.time)}</span>
-                            <div class="event-details">
-                                <div class="event-title">${escHtml(e.title)}</div>
-                                <div class="event-desc">${escHtml(e.day)}${e.notes ? ' · ' + escHtml(e.notes) : ''} — <em>${escHtml(e.name)}</em></div>
-                                <span class="event-tag tag-guest">Guest Suggestion</span>
-                            </div>
-                        </div>
-                    `).join('');
-                });
-
-                // Form submit
-                document.getElementById('add-event-form').addEventListener('submit', async (e) => {
-                    e.preventDefault();
-                    const btn = e.target.querySelector('.submit-btn');
-                    btn.textContent = 'Adding...';
-                    btn.disabled = true;
-                    try {
-                        await push(eventsRef, {
-                            day: document.getElementById('evt-day').value,
-                            time: document.getElementById('evt-time').value,
-                            title: document.getElementById('evt-title').value,
-                            name: document.getElementById('evt-name').value,
-                            notes: document.getElementById('evt-notes').value,
-                            created: Date.now()
-                        });
-                        e.target.reset();
-                        document.getElementById('firebase-status').textContent = 'Added!';
-                        document.getElementById('firebase-status').className = 'firebase-status';
-                        setTimeout(() => { document.getElementById('firebase-status').textContent = ''; }, 2000);
-                    } catch (err) {
-                        document.getElementById('firebase-status').textContent = 'Error adding event. Try again.';
-                        document.getElementById('firebase-status').className = 'firebase-status error';
-                    }
-                    btn.textContent = 'Add to Schedule';
-                    btn.disabled = false;
-                });
-            } catch (err) {
-                console.warn('Firebase init failed:', err);
-                showLocalMode();
+            function escHtml(str) {
+                const d = document.createElement('div');
+                d.textContent = str || '';
+                return d.innerHTML;
             }
-        } else {
-            showLocalMode();
-        }
 
-        function showLocalMode() {
-            // Fallback: store in localStorage (only visible to this browser)
-            const stored = JSON.parse(localStorage.getItem('passover-guest-events') || '[]');
-            renderLocalEvents(stored);
+            function getEvents() {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            }
 
-            document.getElementById('add-event-form').addEventListener('submit', (e) => {
+            function renderEvents() {
+                const list = document.getElementById('guest-events-list');
+                const events = getEvents();
+                if (!events.length) {
+                    list.innerHTML = '<p class="no-guest-events">No suggestions yet — be the first!</p>';
+                    return;
+                }
+                const dayOrder = { 'Friday, April 3': 1, 'Saturday, April 4': 2, 'Sunday, April 5': 3 };
+                events.sort((a, b) => (dayOrder[a.day] || 9) - (dayOrder[b.day] || 9));
+                list.innerHTML = events.map(e => `
+                    <div class="event-item">
+                        <span class="event-time">${escHtml(e.time)}</span>
+                        <div class="event-details">
+                            <div class="event-title">${escHtml(e.title)}</div>
+                            <div class="event-desc">${escHtml(e.day)}${e.notes ? ' &middot; ' + escHtml(e.notes) : ''} &mdash; <em>${escHtml(e.name)}</em></div>
+                            <span class="event-tag tag-guest">Guest Suggestion</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            renderEvents();
+
+            document.getElementById('add-event-form').addEventListener('submit', function(e) {
                 e.preventDefault();
-                const events = JSON.parse(localStorage.getItem('passover-guest-events') || '[]');
+                const events = getEvents();
                 events.push({
                     day: document.getElementById('evt-day').value,
                     time: document.getElementById('evt-time').value,
@@ -807,35 +742,11 @@
                     name: document.getElementById('evt-name').value,
                     notes: document.getElementById('evt-notes').value
                 });
-                localStorage.setItem('passover-guest-events', JSON.stringify(events));
-                renderLocalEvents(events);
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(events));
+                renderEvents();
                 e.target.reset();
             });
-        }
-
-        function renderLocalEvents(events) {
-            const list = document.getElementById('guest-events-list');
-            if (!events.length) {
-                list.innerHTML = '<p class="no-guest-events">No suggestions yet — be the first!</p>';
-                return;
-            }
-            list.innerHTML = events.map(e => `
-                <div class="event-item">
-                    <span class="event-time">${escHtml(e.time)}</span>
-                    <div class="event-details">
-                        <div class="event-title">${escHtml(e.title)}</div>
-                        <div class="event-desc">${escHtml(e.day)}${e.notes ? ' · ' + escHtml(e.notes) : ''} — <em>${escHtml(e.name)}</em></div>
-                        <span class="event-tag tag-guest">Guest Suggestion</span>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function escHtml(str) {
-            const d = document.createElement('div');
-            d.textContent = str || '';
-            return d.innerHTML;
-        }
+        })();
     </script>
 
 </body>
